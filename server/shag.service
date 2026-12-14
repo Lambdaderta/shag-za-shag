@@ -1,0 +1,15 @@
+[Unit]
+Description=Shag za shagom application server
+After=network.target
+[Service]
+Type=simple
+Environment=SHAG_DATA=%h/.local/share/shag/live
+ExecStart=%h/.local/lib/shag/bin/shag
+Environment=JAVA_OPTS="-Xms48m -Xmx1g -Dsun.net.httpserver.maxReqTime=3600 -Dsun.net.httpserver.maxRspTime=3600 -Dsun.net.httpserver.idleInterval=30"
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+[Install]
+WantedBy=default.target

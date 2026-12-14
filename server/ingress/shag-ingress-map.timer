@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh the application's one-hour TCP port mapping
+
+[Timer]
+OnStartupSec=30s
+OnUnitActiveSec=15min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

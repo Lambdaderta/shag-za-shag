@@ -1,0 +1,8 @@
+[Unit]
+Description=Renew the application's HTTPS certificate when needed
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/shag-ingress/ingress.env
+ExecStart=/bin/sh %h/.local/lib/shag-ingress/renew-tls.sh
+NoNewPrivileges=yes

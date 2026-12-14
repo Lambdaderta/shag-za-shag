@@ -1,0 +1,9 @@
+[Unit]
+Description=Renew the application's TCP 18443 router lease
+After=shag-ingress.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/shag-ingress/ingress.env
+ExecStart=/usr/bin/python3 %h/.local/lib/shag-ingress/port_mapping.py
+NoNewPrivileges=yes

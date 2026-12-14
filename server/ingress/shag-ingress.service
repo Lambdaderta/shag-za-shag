@@ -1,0 +1,19 @@
+[Unit]
+Description=HTTPS proxy for the Shag za shagom Android API
+After=network-online.target
+
+[Service]
+Type=simple
+RuntimeDirectory=shag-ingress
+RuntimeDirectoryMode=0700
+UMask=0077
+Environment=LD_LIBRARY_PATH=%h/.local/lib/shag-ingress/lib
+ExecStartPre=%h/.local/lib/shag-ingress/nginx -t -e stderr -p %t/shag-ingress/ -c %h/.config/shag-ingress/nginx.conf
+ExecStart=%h/.local/lib/shag-ingress/nginx -e stderr -p %t/shag-ingress/ -c %h/.config/shag-ingress/nginx.conf -g "daemon off;"
+ExecReload=/usr/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=8s
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

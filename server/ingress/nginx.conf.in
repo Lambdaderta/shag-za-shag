@@ -1,0 +1,44 @@
+worker_processes 1;
+pid nginx.pid;
+error_log stderr warn;
+events {
+    worker_connections 1024;
+}
+http {
+    access_log off;
+    server_tokens off;
+    client_body_temp_path client_temp;
+    proxy_temp_path proxy_temp;
+    fastcgi_temp_path fastcgi_temp;
+    uwsgi_temp_path uwsgi_temp;
+    scgi_temp_path scgi_temp;
+
+    server {
+        listen @LAN_IP@:18443 ssl;
+        server_name @PUBLIC_IP@;
+        ssl_certificate @PKI@/server.pem;
+        ssl_certificate_key @PKI@/server.key;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_session_tickets off;
+        client_max_body_size 1025m;
+        client_body_timeout 300s;
+        send_timeout 300s;
+
+        location / {
+            proxy_pass http://127.0.0.1:18444;
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_set_header Host $server_name:$server_port;
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_request_buffering off;
+            proxy_buffering off;
+            proxy_cache off;
+            proxy_hide_header Cache-Control;
+            add_header Cache-Control "no-store" always;
+            proxy_send_timeout 300s;
+            proxy_read_timeout 300s;
+        }
+    }
+}
